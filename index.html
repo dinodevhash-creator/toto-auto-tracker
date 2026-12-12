@@ -1,8 +1,13 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-standalone-theme="1">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Dasbor analisis statistik 4D/5D, jadwal harian Jam & Shio, San He, dan pembaruan hasil resmi otomatis untuk Toto Macau 4D, Toto 5D, King Kong 4D, dan HongKong Lotto 4D." />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <title>Analisis Statistik 4D / 5D · Jadwal Harian Jam &amp; Shio</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
@@ -12,31 +17,58 @@
       --card: #ffffff;
       --border: #e2e8f0;
       --muted-foreground: #64748b;
-      --primary: #2563eb;
+      --primary: #0d9488;
       --primary-foreground: #ffffff;
       --chart-1: #ef4444;
-      --chart-2: #0ea5e9;
-      --chart-3: #f59e0b;
+      --chart-2: #0284c7;
+      --chart-3: #d97706;
       --chart-4: #10b981;
-      --chart-5: #8b5cf6;
+      --chart-5: #6366f1;
       --chart-6: #ec4899;
     }
     @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #0b1120;
+      :root:not([data-theme="light"]) {
+        --background: #0d1117;
         --foreground: #f1f5f9;
-        --card: #111827;
-        --border: #1f2937;
+        --card: #161b22;
+        --border: #262f3d;
         --muted-foreground: #94a3b8;
-        --primary: #3b82f6;
-        --primary-foreground: #ffffff;
+        --primary: #14b8a6;
+        --primary-foreground: #042f2e;
         --chart-1: #f87171;
         --chart-2: #38bdf8;
         --chart-3: #fbbf24;
         --chart-4: #34d399;
-        --chart-5: #a78bfa;
+        --chart-5: #818cf8;
         --chart-6: #f472b6;
       }
+    }
+    :root[data-theme="dark"] {
+      --background: #0d1117;
+      --foreground: #f1f5f9;
+      --card: #161b22;
+      --border: #262f3d;
+      --muted-foreground: #94a3b8;
+      --primary: #14b8a6;
+      --primary-foreground: #042f2e;
+      --chart-1: #f87171;
+      --chart-2: #38bdf8;
+      --chart-3: #fbbf24;
+      --chart-4: #34d399;
+      --chart-5: #818cf8;
+      --chart-6: #f472b6;
+    }
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .font-mono, .num-tabular { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .surface {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .tab-active {
       background-color: var(--primary);
@@ -58,162 +90,138 @@
       color: var(--foreground);
       border-color: var(--border);
     }
-    .bar-fill {
-      transition: width 0.35s ease, height 0.35s ease;
+    .seg-btn {
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
     }
+    .seg-btn:active { transform: scale(0.98); }
+    .copy-chip {
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease, background-color 0.15s ease;
+    }
+    .copy-chip:hover { border-color: var(--primary); }
+    .copy-chip:active { transform: scale(0.96); }
+    .bar-fill { transition: width 0.35s ease, height 0.35s ease; }
+    .bottom-nav {
+      background-color: var(--card);
+      border-top: 1px solid var(--border);
+      padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
+    }
+    .bnav-active { color: var(--primary); font-weight: 600; }
+    .bnav-inactive { color: var(--muted-foreground); font-weight: 500; }
+    .toast-hidden { opacity: 0; transform: translate(-50%, 10px); pointer-events: none; }
+    .toast-visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <div class="max-w-4xl mx-auto px-3 py-4 sm:px-5 sm:py-6 space-y-4">
-    <!-- Header -->
-    <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-3 border-b border-[var(--border)]">
-      <div class="min-w-0">
-        <h1 class="text-lg sm:text-xl font-semibold tracking-tight">Analisis Statistik &amp; Penyaring 4D / 5D</h1>
-        <p id="dataset-subtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
-        <p id="latest-banner" class="text-xs font-mono text-[var(--foreground)] mt-1"></p>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 pb-24 sm:pb-10">
+  <!-- Sticky Minimal Top Header -->
+  <header class="sticky top-0 z-30 bg-[var(--background)] border-b border-[var(--border)]">
+    <div class="max-w-4xl mx-auto px-3.5 py-2.5 sm:px-5 space-y-2.5">
+      <!-- Row 1: Brand + Compact Utility Controls -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Toto Statistik</h1>
+            <span id="sync-status-badge" class="inline-flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] shrink-0"></span>
+          </div>
+          <p id="latest-banner" class="text-xs text-[var(--muted-foreground)] truncate mt-0.5"></p>
+          <span id="dataset-subtitle" class="hidden"></span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-tz-cycle" onclick="cycleTimezone()" title="Ganti Zona Waktu" class="seg-btn px-2.5 py-1.5 text-xs font-mono font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+            WIT+WIB
+          </button>
+          <div id="format-toggle-group" class="hidden items-center gap-1" role="group" aria-label="Format digit">
+            <button id="btn-mode-5d" onclick="setFormat('5D')" class="seg-btn px-2.5 py-1.5 text-xs font-medium rounded-lg border cursor-pointer">5D</button>
+            <button id="btn-mode-4d" onclick="setFormat('4D')" class="seg-btn px-2.5 py-1.5 text-xs font-medium rounded-lg border cursor-pointer">4D</button>
+          </div>
+          <button id="btn-refresh-official" onclick="syncOfficialJson(true)" title="Muat Ulang Data Resmi" aria-label="Muat Ulang Data Resmi" class="seg-btn p-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          </button>
+          <button id="btn-theme-toggle" onclick="toggleTheme()" title="Ganti Tema Terang/Gelap" aria-label="Ganti Tema" class="hidden seg-btn p-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+            <span id="theme-toggle-icon" class="text-xs leading-none block w-4 h-4 text-center">☀</span>
+          </button>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Pasaran">
-          <button id="btn-mkt-macau4d" onclick="setMarket('macau4d')" class="px-2.5 py-1.5 text-xs font-medium rounded-md border transition cursor-pointer">Macau 4D</button>
-          <button id="btn-mkt-hk4d" onclick="setMarket('hk4d')" class="px-2.5 py-1.5 text-xs font-medium rounded-md border transition cursor-pointer">HK Lotto 4D</button>
-          <button id="btn-mkt-kk4d" onclick="setMarket('kk4d')" class="px-2.5 py-1.5 text-xs font-medium rounded-md border transition cursor-pointer">King Kong 4D</button>
-          <button id="btn-mkt-ttm5d" onclick="setMarket('ttm5d')" class="px-2.5 py-1.5 text-xs font-medium rounded-md border transition cursor-pointer">Toto 5D</button>
-        </div>
-        <div class="flex items-center gap-1" role="group" aria-label="Zona waktu">
-          <button id="btn-tz-both" onclick="setTimezone('BOTH')" class="px-2.5 py-1.5 text-xs font-medium rounded-md border transition cursor-pointer">WIT+WIB</button>
-          <button id="btn-tz-wit" onclick="setTimezone('WIT')" class="px-2.5 py-1.5 text-xs font-medium rounded-md border transition cursor-pointer">WIT</button>
-          <button id="btn-tz-wita" onclick="setTimezone('WITA')" class="px-2.5 py-1.5 text-xs font-medium rounded-md border transition cursor-pointer">WITA</button>
-          <button id="btn-tz-wib" onclick="setTimezone('WIB')" class="px-2.5 py-1.5 text-xs font-medium rounded-md border transition cursor-pointer">WIB</button>
-        </div>
-        <div id="format-toggle-group" class="flex items-center gap-1" role="group" aria-label="Format digit">
-          <button id="btn-mode-5d" onclick="setFormat('5D')" class="px-3 py-1.5 text-xs font-medium rounded-md border transition cursor-pointer">5D</button>
-          <button id="btn-mode-4d" onclick="setFormat('4D')" class="px-3 py-1.5 text-xs font-medium rounded-md border transition cursor-pointer">4D Belakang</button>
-        </div>
+
+      <!-- Row 2: 4 Market Segmented Cards (shows latest number at a glance) -->
+      <div class="grid grid-cols-4 gap-1.5" role="group" aria-label="Pilih Pasaran">
+        <button id="btn-mkt-macau4d" onclick="setMarket('macau4d')" class="seg-btn px-2 py-1.5 rounded-xl border text-left cursor-pointer"></button>
+        <button id="btn-mkt-kk4d" onclick="setMarket('kk4d')" class="seg-btn px-2 py-1.5 rounded-xl border text-left cursor-pointer"></button>
+        <button id="btn-mkt-hk4d" onclick="setMarket('hk4d')" class="seg-btn px-2 py-1.5 rounded-xl border text-left cursor-pointer"></button>
+        <button id="btn-mkt-ttm5d" onclick="setMarket('ttm5d')" class="seg-btn px-2 py-1.5 rounded-xl border text-left cursor-pointer"></button>
       </div>
-    </header>
 
-    <!-- Main Tabs -->
-    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1">
-      <button id="tab-btn-daily" onclick="setTab('daily')" class="px-3.5 py-2 text-xs font-medium rounded-lg border transition cursor-pointer">
-        Jadwal Harian (Jam &amp; Shio)
-      </button>
-      <button id="tab-btn-proj" onclick="setTab('proj')" class="px-3.5 py-2 text-xs font-medium rounded-lg border transition cursor-pointer">
-        Proyeksi Berikutnya
-      </button>
-      <button id="tab-btn-charts" onclick="setTab('charts')" class="px-3.5 py-2 text-xs font-medium rounded-lg border transition cursor-pointer">
-        Grafik &amp; Heatmap
-      </button>
-      <button id="tab-btn-sanhe" onclick="setTab('sanhe')" class="px-3.5 py-2 text-xs font-medium rounded-lg border transition cursor-pointer">
-        Trio Harmoni (San He)
-      </button>
-      <button id="tab-btn-filter" onclick="setTab('filter')" class="px-3.5 py-2 text-xs font-medium rounded-lg border transition cursor-pointer">
-        Penyaring Kombinasi
-      </button>
-      <button id="tab-btn-sim" onclick="setTab('sim')" class="px-3.5 py-2 text-xs font-medium rounded-lg border transition cursor-pointer">
-        Simulasi Peluang &amp; EV
-      </button>
-      <button id="tab-btn-history" onclick="setTab('history')" class="px-3.5 py-2 text-xs font-medium rounded-lg border transition cursor-pointer">
-        Riwayat &amp; Tambah Data
-      </button>
-    </nav>
+      <!-- Desktop 4-Tab Bar (hidden on mobile where Bottom Nav takes over) -->
+      <nav class="hidden sm:grid sm:grid-cols-4 gap-1.5 pt-0.5" aria-label="Menu Utama Desktop">
+        <button id="dnav-daily" onclick="setMainTab('daily')" class="seg-btn py-2 px-3 text-xs font-semibold rounded-xl border cursor-pointer">Hari Ini</button>
+        <button id="dnav-proj" onclick="setMainTab('proj')" class="seg-btn py-2 px-3 text-xs font-semibold rounded-xl border cursor-pointer">Proyeksi</button>
+        <button id="dnav-analysis" onclick="setMainTab('analysis')" class="seg-btn py-2 px-3 text-xs font-semibold rounded-xl border cursor-pointer">Analisis</button>
+        <button id="dnav-history" onclick="setMainTab('history')" class="seg-btn py-2 px-3 text-xs font-semibold rounded-xl border cursor-pointer">Riwayat</button>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Shared Scope Filter Bar (visible on Charts & San He tabs) -->
-    <div id="shared-scope-bar" class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
-      <span class="text-xs font-medium text-[var(--muted-foreground)]">Cakupan Data &amp; Waktu:</span>
+  <main class="max-w-4xl mx-auto px-3.5 py-4 sm:px-5 sm:py-5 space-y-4">
+    <!-- Sub-Navigation for Analisis Tab (Groups Grafik, San He, Penyaring, Simulasi cleanly) -->
+    <div id="analysis-subnav" class="hidden surface p-1.5 grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="tablist" aria-label="Submenu Analisis">
+      <button id="subtab-charts" onclick="setTab('charts')" class="seg-btn py-2 px-2.5 text-xs font-medium rounded-lg border cursor-pointer">Grafik &amp; Heatmap</button>
+      <button id="subtab-sanhe" onclick="setTab('sanhe')" class="seg-btn py-2 px-2.5 text-xs font-medium rounded-lg border cursor-pointer">Trio San He</button>
+      <button id="subtab-filter" onclick="setTab('filter')" class="seg-btn py-2 px-2.5 text-xs font-medium rounded-lg border cursor-pointer">Penyaring</button>
+      <button id="subtab-sim" onclick="setTab('sim')" class="seg-btn py-2 px-2.5 text-xs font-medium rounded-lg border cursor-pointer">Simulasi EV</button>
+    </div>
+
+    <!-- Shared Scope Filter Bar (visible on Grafik & San He) -->
+    <div id="shared-scope-bar" class="hidden surface p-3 flex flex-wrap items-center justify-between gap-2">
+      <span class="text-xs font-medium text-[var(--muted-foreground)]">Cakupan Data:</span>
       <div id="scope-buttons" class="flex flex-wrap gap-1.5"></div>
     </div>
 
-    <!-- TAB DAILY: JADWAL HARIAN (JAM & SHIO) + UPDATE OTOMATIS -->
+    <!-- TAB 1: HARI INI (HERO PUTARAN BERIKUTNYA + TIMELINE JADWAL JAM & SHIO) -->
     <section id="tab-daily" class="space-y-4">
-      <!-- Sync & Live Clock Bar -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-sm sm:text-base font-semibold">Jadwal Harian &amp; Proyeksi Jam + Shio</h2>
-              <span id="sync-status-badge" class="text-xs font-mono px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)]"></span>
-            </div>
-            <p id="daily-live-clock" class="text-xs font-mono text-[var(--muted-foreground)] mt-1"></p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-            <button id="btn-refresh-official" onclick="syncOfficialJson(true)" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">
-              Muat Ulang Resmi
-            </button>
-            <button id="btn-copy-daily" onclick="copyDailySchedule()" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">
-              Salin Jadwal
-            </button>
-          </div>
-        </div>
-        <div id="sync-sources-strip" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]"></div>
-      </div>
+      <!-- HERO: Next Draw Focus Card (Answers what's next + numbers in 2 seconds) -->
+      <div id="daily-hero-card" class="surface p-4 sm:p-5 space-y-3.5"></div>
 
-      <!-- Date Selector & Shio Hari Card -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button onclick="shiftDailyDate(-1)" class="px-2.5 py-1.5 text-xs rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">‹ Kemarin</button>
-            <input id="daily-date-input" type="date" onchange="setDailyDate(this.value)" class="px-2.5 py-1.5 text-xs font-mono rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
-            <button onclick="setDailyDateToday()" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Hari Ini</button>
-            <button onclick="shiftDailyDate(1)" class="px-2.5 py-1.5 text-xs rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Besok ›</button>
+      <!-- Compact Date, Shio Hari & Filter Strip -->
+      <div class="surface p-3.5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button onclick="shiftDailyDate(-1)" aria-label="Kemarin" class="seg-btn px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">‹</button>
+            <input id="daily-date-input" type="date" onchange="setDailyDate(this.value)" class="px-2.5 py-1.5 text-xs font-mono rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+            <button onclick="shiftDailyDate(1)" aria-label="Besok" class="seg-btn px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">›</button>
+            <button onclick="setDailyDateToday()" class="seg-btn px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">Hari Ini</button>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <span class="text-[var(--muted-foreground)]">Patokan Jam Shio:</span>
-            <button id="btn-shichen-wit" onclick="setShichenTz('WIT')" class="px-2.5 py-1 rounded-md border cursor-pointer">WIT</button>
-            <button id="btn-shichen-wib" onclick="setShichenTz('WIB')" class="px-2.5 py-1 rounded-md border cursor-pointer">WIB</button>
-          </div>
+          <button id="btn-copy-daily" onclick="copyDailySchedule()" class="seg-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+            Salin Jadwal
+          </button>
         </div>
 
-        <div id="daily-shio-banner" class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs"></div>
+        <!-- Single Clean Shio Hari Summary Strip -->
+        <div id="daily-shio-banner" class="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-2 border-t border-[var(--border)] text-xs"></div>
 
+        <!-- Clean Filter Controls -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs">
           <div class="flex flex-wrap items-center gap-1.5">
-            <button id="btn-daily-scope-active" onclick="setDailyScope('active')" class="px-2.5 py-1 rounded-md border cursor-pointer">Pasaran Aktif</button>
-            <button id="btn-daily-scope-all" onclick="setDailyScope('all')" class="px-2.5 py-1 rounded-md border cursor-pointer">Semua 4 Pasaran</button>
+            <button id="btn-daily-scope-active" onclick="setDailyScope('active')" class="seg-btn px-2.5 py-1 rounded-lg border cursor-pointer">Pasaran Aktif</button>
+            <button id="btn-daily-scope-all" onclick="setDailyScope('all')" class="seg-btn px-2.5 py-1 rounded-lg border cursor-pointer">Semua 4 Pasaran</button>
+            <span class="text-[var(--border)]">|</span>
+            <button id="btn-shichen-wit" onclick="setShichenTz('WIT')" class="seg-btn px-2 py-1 rounded-lg border cursor-pointer">Jam WIT</button>
+            <button id="btn-shichen-wib" onclick="setShichenTz('WIB')" class="seg-btn px-2 py-1 rounded-lg border cursor-pointer">Jam WIB</button>
           </div>
           <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
             <input id="chk-avoid-ciong" type="checkbox" onchange="toggleAvoidCiong(this.checked)" class="accent-[var(--primary)] cursor-pointer" />
-            <span>Hindari Shio Ciong Hari</span>
+            <span class="text-[var(--muted-foreground)]">Hindari Ciong</span>
           </label>
         </div>
       </div>
 
-      <!-- Daily Slot Cards -->
+      <!-- Clean Timeline Schedule Cards -->
       <div id="daily-slots-container" class="space-y-3"></div>
 
-      <!-- Daily Data Management (Bulk Paste, LocalStorage Backup, Reset) -->
-      <details class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 text-xs">
-        <summary class="font-semibold cursor-pointer select-none">
-          Kelola Data Harian · Tempel Massal, Backup JSON &amp; Penyimpanan Lokal
-        </summary>
-        <div class="pt-3 space-y-3">
-          <div id="local-storage-info" class="text-[var(--muted-foreground)]"></div>
-          <div class="space-y-1.5">
-            <label for="bulk-paste-input" class="block font-medium">Tempel Massal ke Pasaran Aktif (1 baris per hasil):</label>
-            <textarea id="bulk-paste-input" rows="3" placeholder="Contoh:&#10;19:00 6601&#10;22:00 1234&#10;atau cukup: 2026-12-12 22:00 1234" class="w-full p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono text-xs"></textarea>
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="importBulkDraws()" class="px-3 py-1.5 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">
-                Simpan Tempel Massal
-              </button>
-              <button onclick="exportBackupJson()" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
-                Export JSON
-              </button>
-              <label class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer inline-block">
-                Import JSON
-                <input id="import-json-file" type="file" accept="application/json" onchange="importBackupJson(event)" class="hidden" />
-              </label>
-              <button onclick="resetLocalData()" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:border-[var(--primary)] cursor-pointer">
-                Reset ke Bawaan Resmi
-              </button>
-            </div>
-            <p id="bulk-paste-msg" class="text-xs text-[var(--muted-foreground)]"></p>
-          </div>
-        </div>
-      </details>
-
-      <p class="text-xs text-[var(--muted-foreground)] px-1">
-        Catatan: Setiap undian tetap acak &amp; independen secara matematis (peluang dasar 4D = 0,01%/line, 5D = 0,001%/line, 2D = 1%/line).
-        Skor Jam &amp; Shio menggabungkan kalender Shio Hari, 12 <em>Shichen</em> (Shio Jam), <em>San He</em>, <em>Liu He</em>, dan statistik historis sebagai alat bantu analisis.
-      </p>
+      <!-- Compact Clock & Statistical Note -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-1 text-xs text-[var(--muted-foreground)]">
+        <span id="daily-live-clock" class="font-mono"></span>
+        <span>Undian tetap acak/independen · Alat bantu analisis Jam &amp; Shio.</span>
+      </div>
     </section>
 
     <!-- TAB 0: PROYEKSI PERIODE BERIKUTNYA -->
@@ -700,8 +708,64 @@
           </table>
         </div>
       </div>
+
+      <!-- Kelola Data Harian: Tempel Massal, Backup JSON & Reset -->
+      <details class="surface p-4 text-xs">
+        <summary class="font-semibold cursor-pointer select-none">
+          Tempel Massal, Backup JSON &amp; Penyimpanan Lokal
+        </summary>
+        <div class="pt-3 space-y-3">
+          <div id="local-storage-info" class="text-[var(--muted-foreground)]"></div>
+          <div class="space-y-2">
+            <label for="bulk-paste-input" class="block font-medium">Tempel Massal ke Pasaran Aktif (1 baris per hasil):</label>
+            <textarea id="bulk-paste-input" rows="3" placeholder="Contoh:&#10;19:00 6601&#10;22:00 1234&#10;atau: 2026-12-12 22:00 1234" class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono text-xs"></textarea>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="importBulkDraws()" class="seg-btn px-3 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">
+                Simpan Massal
+              </button>
+              <button onclick="exportBackupJson()" class="seg-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+                Export JSON
+              </button>
+              <label class="seg-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer inline-block">
+                Import JSON
+                <input id="import-json-file" type="file" accept="application/json" onchange="importBackupJson(event)" class="hidden" />
+              </label>
+              <button onclick="resetLocalData()" class="seg-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:border-[var(--primary)] cursor-pointer">
+                Reset Resmi
+              </button>
+            </div>
+            <p id="bulk-paste-msg" class="text-xs text-[var(--muted-foreground)]"></p>
+          </div>
+        </div>
+      </details>
     </section>
+    </main>
+
+  <!-- Floating Copy Toast -->
+  <div id="copy-toast" role="status" aria-live="polite" class="toast-hidden fixed left-1/2 bottom-20 sm:bottom-6 z-50 px-3.5 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] text-xs font-medium shadow-lg transition-all duration-200 whitespace-nowrap">
+    Tersalin
   </div>
+
+  <!-- Mobile Bottom Navigation (4 Thumb-Friendly Tabs) -->
+  <nav class="bottom-nav sm:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-4 pt-1.5 px-2" aria-label="Menu Utama Mobile">
+    <button id="bnav-daily" onclick="setMainTab('daily')" class="flex flex-col items-center justify-center gap-0.5 py-1 text-xs cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Hari Ini</span>
+    </button>
+    <button id="bnav-proj" onclick="setMainTab('proj')" class="flex flex-col items-center justify-center gap-0.5 py-1 text-xs cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.9L12 16.5l-5.2 2.8 1-5.9-4.3-4.2 5.9-.9L12 3z"/></svg>
+      <span>Proyeksi</span>
+    </button>
+    <button id="bnav-analysis" onclick="setMainTab('analysis')" class="flex flex-col items-center justify-center gap-0.5 py-1 text-xs cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="13" y="6" width="3" height="11" rx="1"/><rect x="19" y="13" width="2" height="4" rx="0.5"/></svg>
+      <span>Analisis</span>
+    </button>
+    <button id="bnav-history" onclick="setMainTab('history')" class="flex flex-col items-center justify-center gap-0.5 py-1 text-xs cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Riwayat</span>
+    </button>
+  </nav>
+
 
   <script>
     // Complete 61-period Toto 5D dataset (3740 down to 3680) with exact source timestamps (WIB, UTC+7)
@@ -1280,14 +1344,45 @@
       renderAll();
     }
 
+    function setMainTab(group) {
+      if (group === 'analysis') {
+        const sub = ['charts', 'sanhe', 'filter', 'sim'].includes(state.lastAnalysisTab) ? state.lastAnalysisTab : 'charts';
+        setTab(sub);
+      } else {
+        setTab(group);
+      }
+    }
+
     function setTab(tab) {
       state.tab = tab;
+      const isAnalysis = ['charts', 'sanhe', 'filter', 'sim'].includes(tab);
+      if (isAnalysis) state.lastAnalysisTab = tab;
+      const activeGroup = isAnalysis ? 'analysis' : tab;
+
       ['daily', 'proj', 'charts', 'sanhe', 'filter', 'sim', 'history'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById('tab-btn-' + t);
-        btn.className = 'px-3.5 py-2 text-xs font-medium rounded-lg border transition cursor-pointer ' + (t === tab ? 'tab-active' : 'tab-inactive');
+        const sec = document.getElementById('tab-' + t);
+        if (sec) sec.classList.toggle('hidden', t !== tab);
       });
-      document.getElementById('shared-scope-bar').classList.toggle('hidden', tab !== 'charts' && tab !== 'sanhe');
+
+      // Desktop 4-tab bar + Mobile Bottom Nav sync
+      ['daily', 'proj', 'analysis', 'history'].forEach(g => {
+        const dbtn = document.getElementById('dnav-' + g);
+        if (dbtn) dbtn.className = 'seg-btn py-2 px-3 text-xs font-semibold rounded-xl border cursor-pointer ' + (g === activeGroup ? 'tab-active' : 'tab-inactive');
+        const bbtn = document.getElementById('bnav-' + g);
+        if (bbtn) bbtn.className = 'flex flex-col items-center justify-center gap-0.5 py-1 text-xs cursor-pointer ' + (g === activeGroup ? 'bnav-active' : 'bnav-inactive');
+      });
+
+      // Sub-nav inside Analisis tab
+      const subnav = document.getElementById('analysis-subnav');
+      if (subnav) subnav.classList.toggle('hidden', !isAnalysis);
+      ['charts', 'sanhe', 'filter', 'sim'].forEach(s => {
+        const sbtn = document.getElementById('subtab-' + s);
+        if (sbtn) sbtn.className = 'seg-btn py-2 px-2.5 text-xs font-medium rounded-lg border cursor-pointer ' + (s === tab ? 'pill-active' : 'pill-inactive');
+      });
+
+      const scopeBar = document.getElementById('shared-scope-bar');
+      if (scopeBar) scopeBar.classList.toggle('hidden', tab !== 'charts' && tab !== 'sanhe');
+
       if (tab === 'daily') {
         renderDailySchedule();
       }
@@ -1295,6 +1390,68 @@
         renderSimCalc();
         runFilterRuleBacktest();
       }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('copy-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('toast-hidden');
+      el.classList.add('toast-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('toast-visible');
+        el.classList.add('toast-hidden');
+      }, 1700);
+    }
+
+    function copyQuickText(text, label) {
+      const doFeedback = () => showToast(label ? `Tersalin · ${label}: ${text}` : `Tersalin: ${text}`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(doFeedback).catch(doFeedback);
+      } else {
+        doFeedback();
+      }
+    }
+
+    function cycleTimezone() {
+      const order = ['BOTH', 'WIT', 'WIB', 'WITA'];
+      const next = order[(order.indexOf(state.tz) + 1) % order.length];
+      setTimezone(next);
+      showToast(`Zona waktu: ${next === 'BOTH' ? 'WIT + WIB' : next}`);
+    }
+
+    function initThemeSupport() {
+      // Show manual light/dark switcher only when standalone page defines data-standalone-theme="1"
+      if (document.documentElement.dataset.standaloneTheme !== '1') return;
+      const btn = document.getElementById('btn-theme-toggle');
+      if (btn) btn.classList.remove('hidden');
+      try {
+        const saved = localStorage.getItem('toto_theme_pref');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch {}
+      updateThemeIcon();
+    }
+
+    function updateThemeIcon() {
+      const ic = document.getElementById('theme-toggle-icon');
+      if (!ic) return;
+      const explicit = document.documentElement.dataset.theme;
+      const isDark = explicit === 'dark' || (!explicit && typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      ic.textContent = isDark ? '☀' : '☾';
+    }
+
+    function toggleTheme() {
+      const explicit = document.documentElement.dataset.theme;
+      const isDark = explicit === 'dark' || (!explicit && typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('toto_theme_pref', next); } catch {}
+      updateThemeIcon();
+      showToast(next === 'dark' ? 'Mode Gelap aktif' : 'Mode Terang aktif');
     }
 
     function setScope(scope) {
@@ -1332,24 +1489,28 @@
     function renderAll() {
       const mkt = MARKETS[state.market];
       const isKk = state.market === 'kk4d';
-      // Market buttons
-      ['macau4d', 'hk4d', 'kk4d', 'ttm5d'].forEach(id => {
+      // Market Segmented Cards (shows market name + latest official number at a glance)
+      ['macau4d', 'kk4d', 'hk4d', 'ttm5d'].forEach(id => {
         const btn = document.getElementById('btn-mkt-' + id);
-        const count = MARKETS[id].draws.length;
-        const shortName = id === 'macau4d' ? 'Macau 4D' : (id === 'hk4d' ? 'HK Lotto 4D' : (id === 'kk4d' ? 'King Kong 4D' : 'Toto 5D'));
-        btn.textContent = `${shortName} (${count})`;
-        btn.className = 'px-2.5 py-1.5 text-xs font-medium rounded-md border transition cursor-pointer ' + (state.market === id ? 'tab-active' : 'tab-inactive');
+        if (!btn) return;
+        const latest = MARKETS[id].draws[0];
+        const shortName = id === 'macau4d' ? 'Macau 4D' : (id === 'kk4d' ? 'King Kong' : (id === 'hk4d' ? 'HK Lotto' : 'Toto 5D'));
+        const active = state.market === id;
+        btn.className = 'seg-btn px-2 py-1.5 rounded-xl border text-left cursor-pointer ' + (active ? 'tab-active' : 'tab-inactive');
+        btn.innerHTML = `<div class="text-xs font-semibold leading-tight truncate">${shortName}</div><div class="text-xs font-mono leading-tight mt-0.5 ${active ? 'opacity-90' : 'text-[var(--foreground)] font-semibold'}">${latest ? latest.n : '—'}</div>`;
       });
-      // Timezone buttons
-      ['BOTH', 'WIT', 'WITA', 'WIB'].forEach(z => {
-        const btn = document.getElementById('btn-tz-' + z.toLowerCase());
-        btn.className = 'px-2.5 py-1.5 text-xs font-medium rounded-md border transition cursor-pointer ' + (state.tz === z ? 'tab-active' : 'tab-inactive');
-      });
-      // Format buttons (only toggleable on 5D market)
-      document.getElementById('format-toggle-group').classList.toggle('hidden', mkt.kind === '4D');
+      // Single-tap Timezone Cycle Pill
+      const tzBtn = document.getElementById('btn-tz-cycle');
+      if (tzBtn) tzBtn.textContent = state.tz === 'BOTH' ? 'WIT+WIB' : state.tz;
+      // Format toggle (only shown on Toto 5D)
+      const fmtGrp = document.getElementById('format-toggle-group');
+      if (fmtGrp) {
+        fmtGrp.classList.toggle('hidden', mkt.kind === '4D');
+        fmtGrp.classList.toggle('flex', mkt.kind !== '4D');
+      }
       ['5D', '4D'].forEach(f => {
         const btn = document.getElementById('btn-mode-' + f.toLowerCase());
-        btn.className = 'px-3 py-1.5 text-xs font-medium rounded-md border transition cursor-pointer ' + (state.format === f ? 'tab-active' : 'tab-inactive');
+        if (btn) btn.className = 'seg-btn px-2.5 py-1.5 text-xs font-medium rounded-lg border cursor-pointer ' + (state.format === f ? 'tab-active' : 'tab-inactive');
       });
 
       const minP = draws[draws.length - 1].p;
@@ -3187,7 +3348,7 @@
 
     async function syncOfficialJson(manualClick = false) {
       const btn = document.getElementById('btn-refresh-official');
-      if (btn && manualClick) btn.textContent = 'Mengecek...';
+      if (btn && manualClick) showToast('Mengecek data resmi...');
       try {
         const res = await fetch('./data/results.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -3208,18 +3369,12 @@
           status: data.status || BUILTIN_SYNC_META.status,
           mode: 'live-json'
         };
-        if (btn && manualClick) {
-          btn.textContent = 'Tersinkron ✓';
-          setTimeout(() => btn.textContent = 'Muat Ulang Resmi', 1800);
-        }
+        if (manualClick) showToast('Data resmi berhasil diperbarui!');
         renderAll();
       } catch (err) {
         // Expected when opened standalone inside chat artifact preview without ./data/results.json
         state.syncMeta = { ...state.syncMeta, mode: 'builtin' };
-        if (btn && manualClick) {
-          btn.textContent = 'Mode Mandiri (Offline)';
-          setTimeout(() => btn.textContent = 'Muat Ulang Resmi', 2200);
-        }
+        if (manualClick) showToast('Memakai data resmi bawaan (offline)');
         renderSyncHeader();
       }
     }
@@ -3390,47 +3545,180 @@
       const dtWib = `${isoDate} ${wibHHMM}:00`;
       upsertDrawRecord(marketId, { p: nextP, s: slotKey, dtWib, n: val });
       saveLocalOverrides();
+      showToast(`Hasil ${val} tersimpan!`);
       renderAll();
     }
 
     function renderSyncHeader() {
       const badge = document.getElementById('sync-status-badge');
-      const strip = document.getElementById('sync-sources-strip');
-      if (!badge || !strip) return;
       const meta = state.syncMeta || BUILTIN_SYNC_META;
-      badge.textContent = meta.mode === 'live-json'
-        ? `Live JSON · ${meta.updatedAtWib} WIB`
-        : `Data Resmi · ${meta.updatedAtWib} WIB`;
-      const labels = { macau4d: 'Macau 4D', ttm5d: 'Toto 5D', kk4d: 'King Kong 4D', hk4d: 'HK Lotto 4D' };
-      strip.innerHTML = ['macau4d', 'kk4d', 'hk4d', 'ttm5d'].map(id => {
-        const st = meta.status?.[id];
-        const latest = MARKETS[id].draws[0];
-        const ok = !st || st.status === 'ok';
-        const dotColor = ok ? 'var(--chart-2)' : 'var(--chart-1)';
-        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono">
-          <span class="inline-block w-1.5 h-1.5 rounded-full" style="background:${dotColor}"></span>
-          <span class="font-sans">${labels[id]}:</span>
-          <strong class="text-[var(--foreground)]">${latest ? latest.n : '-'}</strong>
-        </span>`;
-      }).join('');
-
+      if (badge) {
+        const shortTime = (meta.updatedAtWib || '').slice(11, 16) || 'Resmi';
+        const isLive = meta.mode === 'live-json';
+        badge.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full" style="background:var(--chart-4)"></span><span>${isLive ? 'Live' : 'Resmi'} ${shortTime}</span>`;
+      }
       const info = document.getElementById('local-storage-info');
       if (info) {
         const diffs = getUserDiffDraws();
         const totalCustom = Object.values(diffs).reduce((a, b) => a + b.length, 0);
         info.textContent = totalCustom > 0
           ? `Tersimpan lokal di perangkat Anda: ${totalCustom} angka tambahan/perubahan (otomatis dimuat setiap hari).`
-          : `Semua data saat ini memakai arsip resmi terverifikasi (${meta.updatedAtWib} WIB). Angka baru yang Anda input otomatis tersimpan lokal.`;
+          : `Data tersinkron dengan arsip resmi (${meta.updatedAtWib} WIB). Input manual Anda otomatis tersimpan lokal.`;
       }
+    }
+
+    function formatCountdownText(targetIsoDate, wibHHMM) {
+      const [y, m, d] = targetIsoDate.split('-').map(Number);
+      const [hh, mm] = wibHHMM.split(':').map(Number);
+      const targetUtcMs = Date.UTC(y, m - 1, d, hh - 7, mm, 0);
+      const diffSec = Math.floor((targetUtcMs - Date.now()) / 1000);
+      if (diffSec <= 0) return 'Segera / Sedang Keluar';
+      const hrs = Math.floor(diffSec / 3600);
+      const mins = Math.floor((diffSec % 3600) / 60);
+      if (hrs >= 24) {
+        const days = Math.floor(hrs / 24);
+        return `${days} hari ${hrs % 24} jam lagi`;
+      }
+      return hrs > 0 ? `${hrs}j ${String(mins).padStart(2, '0')}m lagi` : `${mins} menit lagi`;
     }
 
     function updateDailyClock() {
       const el = document.getElementById('daily-live-clock');
-      if (!el) return;
       const nowWib = getNowInOffset(7);
       const nowWit = getNowInOffset(9);
       const shNow = getHourShioInfo(state.dailyShichenTz === 'WIT' ? nowWit.hhmm : nowWib.hhmm);
-      el.textContent = `Sekarang: ${nowWit.time} WIT / ${nowWib.time} WIB · Shio Jam Aktif (${state.dailyShichenTz}): ${shNow.shio.name} (${String(shNow.shio.id).padStart(2, '0')} · ${shNow.window})`;
+      if (el) {
+        el.textContent = `${nowWit.time} WIT · ${nowWib.time} WIB · Jam ${shNow.shio.name} (${state.dailyShichenTz})`;
+      }
+      const cdEl = document.getElementById('hero-countdown');
+      if (cdEl && cdEl.dataset.iso && cdEl.dataset.wib) {
+        cdEl.textContent = formatCountdownText(cdEl.dataset.iso, cdEl.dataset.wib);
+      }
+    }
+
+    function toggleSlotInput(formId, inputId) {
+      const box = document.getElementById(formId);
+      if (!box) return;
+      const isHidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden', !isHidden);
+      if (isHidden) {
+        const inp = document.getElementById(inputId);
+        if (inp) inp.focus();
+      }
+    }
+
+    function findNextFocusSlot(marketId, isoDate) {
+      const mkt = MARKETS[marketId];
+      const nowWib = getNowInOffset(7);
+      // 1. First missing upcoming slot on selected date
+      for (const slot of mkt.sessions) {
+        const exists = mkt.draws.find(d => d.dtWib.slice(0, 10) === isoDate && (marketId === 'hk4d' || d.s === slot.key));
+        if (exists) continue;
+        const [sh, sm] = slot.wib.split(':').map(Number);
+        if (isoDate > nowWib.date || (isoDate === nowWib.date && (sh * 60 + sm) >= nowWib.minutes - 15)) {
+          return { marketId, isoDate, slot, isTomorrow: false };
+        }
+      }
+      // 2. Any missing slot on selected date
+      for (const slot of mkt.sessions) {
+        const exists = mkt.draws.find(d => d.dtWib.slice(0, 10) === isoDate && (marketId === 'hk4d' || d.s === slot.key));
+        if (!exists) return { marketId, isoDate, slot, isTomorrow: false };
+      }
+      // 3. All slots on selected date done -> first slot tomorrow
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const tom = new Date(Date.UTC(y, m - 1, d + 1));
+      const pad = n => String(n).padStart(2, '0');
+      const tomIso = `${tom.getUTCFullYear()}-${pad(tom.getUTCMonth() + 1)}-${pad(tom.getUTCDate())}`;
+      return { marketId, isoDate: tomIso, slot: mkt.sessions[0], isTomorrow: true };
+    }
+
+    function renderHeroFocusCard() {
+      const heroEl = document.getElementById('daily-hero-card');
+      if (!heroEl) return;
+      const target = findNextFocusSlot(state.market, state.dailyDate);
+      const mkt = MARKETS[target.marketId];
+      const proj = computeSlotJamShioProjection(target.marketId, target.isoDate, target.slot);
+      const [sh] = target.slot.wib.split(':').map(Number);
+      const witHHMM = shiftHHMM(target.slot.wib, 2);
+      const witTag = (sh + 2 >= 24) ? '+1h' : '';
+      const timeDisplay = state.tz === 'WIB'
+        ? `${target.slot.wib} WIB`
+        : (state.tz === 'WIT' ? `${witHHMM} WIT${witTag}` : `${witHHMM} WIT${witTag} · ${target.slot.wib} WIB`);
+      const cdText = formatCountdownText(target.isoDate, target.slot.wib);
+      const allCopyStr = `${mkt.name} ${target.slot.name} (${timeDisplay}) | BBFS: ${proj.bbfs6.join('')} | 2D: ${proj.top2D.map(x => x.t2).join(',')} | ${proj.fmt}: ${proj.cands.map(c => c.code).join(', ')}`;
+
+      heroEl.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">Putaran Berikutnya</span>
+              <span id="hero-countdown" data-iso="${target.isoDate}" data-wib="${target.slot.wib}" class="text-xs font-mono px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">${cdText}</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-bold tracking-tight">
+              ${mkt.name} · ${target.slot.name}
+              <span class="font-mono font-medium text-sm text-[var(--muted-foreground)] ml-1">${timeDisplay}</span>
+            </h2>
+            <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
+              <span class="inline-flex items-center gap-1 text-[var(--foreground)] font-medium">
+                <span class="inline-block w-2 h-2 rounded-full" style="background:${proj.hourInfo.trio.color}"></span>
+                Jam ${proj.hourInfo.shio.name} (${proj.hourInfo.trio.short})
+              </span>
+              <span>·</span>
+              <span>Hari ${proj.dayInfo.shio.name} (${proj.dayInfo.trio.short})</span>
+              <span>·</span>
+              <span>Liu He: ${proj.hourInfo.liuHe.name}</span>
+            </div>
+          </div>
+          <button onclick="copyQuickText('${allCopyStr.replace(/'/g, '')}', 'Paket ${target.slot.name}')" class="seg-btn px-3 py-1.5 text-xs font-semibold rounded-xl border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0">
+            Salin Paket
+          </button>
+        </div>
+
+        <!-- 3 Clean Flat Result Blocks (Tap Any Number to Copy) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[var(--border)]">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>BBFS 6 Digit</span>
+              <span class="font-mono">${proj.probBbfs6.toFixed(1)}%</span>
+            </div>
+            <button onclick="copyQuickText('${proj.bbfs6.join('')}', 'BBFS 6')" class="copy-chip w-full text-left px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] font-mono text-lg font-bold tracking-[0.22em] text-[var(--foreground)]">
+              ${proj.bbfs6.join('')}
+            </button>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>Top 3 Ekor 2D</span>
+              <span class="font-mono">3,0%</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${proj.top2D.map(t => `
+                <button onclick="copyQuickText('${t.t2}', '2D ${t.sh.name}')" class="copy-chip flex-1 min-w-[78px] px-2.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-center">
+                  <div class="font-mono text-sm font-bold leading-tight">${t.t2}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] leading-tight mt-0.5 flex items-center justify-center gap-1">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full" style="background:${t.trio.color}"></span>${t.sh.name}
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>Top 4 ${proj.fmt}</span>
+              <span class="font-mono">${proj.prob4Lines.toFixed(proj.L === 5 ? 3 : 2)}%</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${proj.cands.map(c => `
+                <button onclick="copyQuickText('${c.code}', '${proj.fmt} ${c.shio.name}')" class="copy-chip px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] font-mono text-sm font-bold text-center text-[var(--foreground)]">
+                  ${c.code}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)]">Ketuk angka mana saja untuk langsung menyalin.</div>
+      `;
     }
 
     function renderDailySchedule() {
@@ -3439,52 +3727,36 @@
       if (dateInput) dateInput.value = state.dailyDate;
 
       renderSyncHeader();
+      renderHeroFocusCard();
       updateDailyClock();
 
-      // Update control pill styles
       ['WIT', 'WIB'].forEach(z => {
         const btn = document.getElementById('btn-shichen-' + z.toLowerCase());
-        if (btn) btn.className = 'px-2.5 py-1 rounded-md border cursor-pointer ' + (state.dailyShichenTz === z ? 'pill-active' : 'pill-inactive');
+        if (btn) btn.className = 'seg-btn px-2 py-1 rounded-lg border cursor-pointer ' + (state.dailyShichenTz === z ? 'pill-active' : 'pill-inactive');
       });
       ['active', 'all'].forEach(sc => {
         const btn = document.getElementById('btn-daily-scope-' + sc);
-        if (btn) btn.className = 'px-2.5 py-1 rounded-md border cursor-pointer ' + (state.dailyScope === sc ? 'pill-active' : 'pill-inactive');
+        if (btn) btn.className = 'seg-btn px-2.5 py-1 rounded-lg border cursor-pointer ' + (state.dailyScope === sc ? 'pill-active' : 'pill-inactive');
       });
       const chk = document.getElementById('chk-avoid-ciong');
       if (chk) chk.checked = state.dailyAvoidCiong;
 
-      // Render Shio Hari Banner
+      // Single clean Shio Hari Strip (no 4-card nesting!)
       const dayInfo = getDayShioInfo(state.dailyDate);
       const bannerEl = document.getElementById('daily-shio-banner');
       if (bannerEl) {
         bannerEl.innerHTML = `
-          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 space-y-0.5">
-            <div class="text-[var(--muted-foreground)]">${dayInfo.dayLabel}</div>
-            <div class="font-semibold text-sm flex items-center gap-1.5">
-              <span class="inline-block w-2 h-2 rounded-full" style="background:${dayInfo.trio.color}"></span>
-              Hari ${dayInfo.shio.name} (${String(dayInfo.shio.id).padStart(2, '0')})
-            </div>
-            <div class="font-mono text-[var(--muted-foreground)]">Pilar: ${dayInfo.pillar}</div>
-          </div>
-          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 space-y-0.5">
-            <div class="text-[var(--muted-foreground)]">Trio Harmoni (San He Hari)</div>
-            <div class="font-semibold">${dayInfo.trio.label}</div>
-            <div class="text-[var(--muted-foreground)]">${dayInfo.trio.members}</div>
-          </div>
-          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 space-y-0.5">
-            <div class="text-[var(--muted-foreground)]">Sahabat (Liu He Hari)</div>
-            <div class="font-semibold">${dayInfo.liuHe.name} (${String(dayInfo.liuHe.id).padStart(2, '0')})</div>
-            <div class="text-[var(--muted-foreground)]">${SAN_HE[dayInfo.liuHe.trio].label}</div>
-          </div>
-          <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 space-y-0.5">
-            <div class="text-[var(--muted-foreground)]">Ciong / Tabrakan Hari</div>
-            <div class="font-semibold">${dayInfo.ciong.name} (${String(dayInfo.ciong.id).padStart(2, '0')})</div>
-            <div class="text-[var(--muted-foreground)]">${state.dailyAvoidCiong ? 'Sedang dihindari' : 'Ditampilkan normal'}</div>
-          </div>
+          <span class="font-semibold text-[var(--foreground)] flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full" style="background:${dayInfo.trio.color}"></span>
+            ${dayInfo.dayLabel} · Hari ${dayInfo.shio.name} (${String(dayInfo.shio.id).padStart(2, '0')})
+          </span>
+          <span class="text-[var(--muted-foreground)]">San He: <strong class="text-[var(--foreground)] font-medium">${dayInfo.trio.short}</strong></span>
+          <span class="text-[var(--muted-foreground)]">Liu He: <strong class="text-[var(--foreground)] font-medium">${dayInfo.liuHe.name}</strong></span>
+          <span class="text-[var(--muted-foreground)]">Ciong: <strong class="text-[var(--foreground)] font-medium">${dayInfo.ciong.name}</strong>${state.dailyAvoidCiong ? ' (dihindari)' : ''}</span>
         `;
       }
 
-      // Render cards per market & slot
+      // Clean Timeline List per Market (hairline dividers, flat layout, on-demand + Input)
       const marketIds = state.dailyScope === 'all' ? ['macau4d', 'kk4d', 'hk4d', 'ttm5d'] : [state.market];
       const nowWib = getNowInOffset(7);
       const container = document.getElementById('daily-slots-container');
@@ -3492,66 +3764,60 @@
 
       container.innerHTML = marketIds.map(mktId => {
         const mkt = MARKETS[mktId];
-        // Find first upcoming slot on selected date
         let nextMarked = false;
-        const cards = mkt.sessions.map(slot => {
+        const rowsHtml = mkt.sessions.map(slot => {
           const existing = mkt.draws.find(d => d.dtWib.slice(0, 10) === state.dailyDate && (mktId === 'hk4d' || d.s === slot.key));
           const [sh, sm] = slot.wib.split(':').map(Number);
           const slotMin = sh * 60 + sm;
-          let statusLabel = 'Akan Datang';
-          let statusBorder = 'border-[var(--border)]';
+          let isNext = false;
+          let statusText = 'Akan Datang';
           if (existing) {
-            statusLabel = 'Sudah Keluar ✓';
+            statusText = 'Keluar';
           } else if (!nextMarked && (state.dailyDate > nowWib.date || (state.dailyDate === nowWib.date && slotMin >= nowWib.minutes - 15))) {
-            statusLabel = 'Berikutnya ★';
-            statusBorder = 'border-[var(--primary)]';
+            statusText = 'Berikutnya';
+            isNext = true;
             nextMarked = true;
           } else if (!existing && state.dailyDate === nowWib.date && slotMin < nowWib.minutes - 15) {
-            statusLabel = 'Menunggu Update';
+            statusText = 'Menunggu';
           }
 
           const witHHMM = shiftHHMM(slot.wib, 2);
-          const witNextTag = (sh + 2 >= 24) ? '+1h' : '';
+          const witTag = (sh + 2 >= 24) ? '+1h' : '';
+          const timeStr = state.tz === 'WIB'
+            ? `${slot.wib} WIB`
+            : (state.tz === 'WIT' ? `${witHHMM} WIT${witTag}` : `${witHHMM} WIT${witTag} / ${slot.wib} WIB`);
           const refHHMM = state.dailyShichenTz === 'WIT' ? witHHMM : slot.wib;
           const hourInfo = getHourShioInfo(refHHMM);
-          const alignChips = [];
-          if (hourInfo.shio.id === dayInfo.shio.id || hourInfo.shio.trio === dayInfo.shio.trio) alignChips.push('Selaras San He Hari');
-          if (hourInfo.shio.id === dayInfo.liuHe.id) alignChips.push('Liu He Hari');
-          if (hourInfo.shio.id === dayInfo.ciong.id) alignChips.push('Jam Ciong Hari');
-
           const inputId = `qinp-${mktId}-${slot.key}`;
+          const formId = `qform-${mktId}-${slot.key}`;
 
           if (existing) {
-            const tail2 = existing.n.slice(-2);
-            const act = getSanHeFromTail(tail2);
+            const act = getSanHeFromTail(existing.n.slice(-2));
             const hits = [];
-            if (act.shio.id === hourInfo.shio.id) hits.push('Pas Shio Jam');
+            if (act.shio.id === hourInfo.shio.id) hits.push('Pas Jam');
             else if (act.trio.id === hourInfo.trio.id) hits.push('San He Jam');
-            if (act.shio.id === dayInfo.shio.id) hits.push('Pas Shio Hari');
+            if (act.shio.id === dayInfo.shio.id) hits.push('Pas Hari');
             else if (act.trio.id === dayInfo.trio.id) hits.push('San He Hari');
-            if (act.shio.id === hourInfo.liuHe.id || act.shio.id === dayInfo.liuHe.id) hits.push('Liu He');
 
             return `
-              <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-2 text-xs">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="font-semibold">${slot.name}</span>
-                    <span class="font-mono text-[var(--muted-foreground)]">${witHHMM} WIT${witNextTag} / ${slot.wib} WIB</span>
+              <div class="py-3 px-4 flex items-center justify-between gap-3">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="font-semibold text-[var(--foreground)]">${slot.name}</span>
+                    <span class="font-mono text-[var(--muted-foreground)]">${timeStr}</span>
                   </div>
-                  <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] font-medium">${statusLabel}</span>
+                  <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center gap-1.5">
+                    <span>Jam ${hourInfo.shio.name}</span>
+                    ${hits.length ? `<span>·</span><span class="text-[var(--primary)] font-medium">${hits.join(', ')}</span>` : ''}
+                  </div>
                 </div>
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="text-lg font-mono font-bold tracking-wider">${existing.n}</span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)]">
-                      <span class="inline-block w-2 h-2 rounded-full" style="background:${act.trio.color}"></span>
-                      ${act.shio.name} (${act.trio.short})
-                    </span>
-                    ${existing.p2 ? `<span class="font-mono text-[var(--muted-foreground)]">P2:${existing.p2} P3:${existing.p3}</span>` : ''}
-                  </div>
-                  <div class="text-[var(--muted-foreground)]">
-                    Shio Jam (${state.dailyShichenTz}): <strong>${hourInfo.shio.name}</strong> (${hourInfo.trio.short})
-                    ${hits.length ? ` · <span class="text-[var(--foreground)] font-medium">${hits.join(' · ')}</span>` : ''}
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <div class="text-right">
+                    <button onclick="copyQuickText('${existing.n}', 'Hasil ${slot.name}')" class="copy-chip font-mono text-lg font-bold tracking-wider text-[var(--foreground)] bg-transparent border-0 p-0">${existing.n}</button>
+                    <div class="text-xs text-[var(--muted-foreground)] flex items-center justify-end gap-1">
+                      <span class="inline-block w-1.5 h-1.5 rounded-full" style="background:${act.trio.color}"></span>
+                      <span>${act.shio.name}</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -3560,47 +3826,41 @@
 
           const proj = computeSlotJamShioProjection(mktId, state.dailyDate, slot);
           return `
-            <div class="bg-[var(--background)] border ${statusBorder} rounded-lg p-3 space-y-2.5 text-xs">
+            <div class="py-3.5 px-4 space-y-2.5 ${isNext ? 'bg-[var(--background)]' : ''}">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="font-semibold">${slot.name}</span>
-                  <span class="font-mono text-[var(--muted-foreground)]">${witHHMM} WIT${witNextTag} / ${slot.wib} WIB</span>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="font-semibold text-[var(--foreground)]">${slot.name}</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">${timeStr}</span>
+                  <span class="inline-flex items-center gap-1 text-[var(--muted-foreground)]">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full" style="background:${hourInfo.trio.color}"></span>
+                    Jam ${hourInfo.shio.name}
+                  </span>
                 </div>
-                <span class="px-2 py-0.5 rounded border ${statusBorder} bg-[var(--card)] font-medium">${statusLabel}</span>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-1.5 text-[var(--muted-foreground)]">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
-                  <span class="inline-block w-2 h-2 rounded-full" style="background:${hourInfo.trio.color}"></span>
-                  Shio Jam (${state.dailyShichenTz}): <strong>${hourInfo.shio.name} (${String(hourInfo.shio.id).padStart(2, '0')})</strong> · ${hourInfo.trio.short}
-                </span>
-                <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)]">Liu He Jam: ${hourInfo.liuHe.name}</span>
-                ${alignChips.map(c => `<span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">${c}</span>`).join('')}
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <div class="bg-[var(--card)] border border-[var(--border)] rounded-md p-2 space-y-0.5">
-                  <div class="text-[var(--muted-foreground)]">BBFS 6 Digit (${proj.probBbfs6.toFixed(1)}%)</div>
-                  <div class="font-mono font-bold text-sm tracking-wider">${proj.bbfs6.join(' ')}</div>
-                </div>
-                <div class="bg-[var(--card)] border border-[var(--border)] rounded-md p-2 space-y-1">
-                  <div class="text-[var(--muted-foreground)]">Top 3 Ekor 2D (3,0%)</div>
-                  <div class="flex flex-wrap gap-1">
-                    ${proj.top2D.map(t => `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono font-semibold"><span class="inline-block w-1.5 h-1.5 rounded-full" style="background:${t.trio.color}"></span>${t.t2} <span class="font-sans font-normal text-[var(--muted-foreground)]">${t.sh.name}</span></span>`).join('')}
-                  </div>
-                </div>
-                <div class="bg-[var(--card)] border border-[var(--border)] rounded-md p-2 space-y-1">
-                  <div class="text-[var(--muted-foreground)]">Top 4 ${proj.fmt} (${proj.prob4Lines.toFixed(proj.L === 5 ? 3 : 2)}%)</div>
-                  <div class="flex flex-wrap gap-1 font-mono font-bold">
-                    ${proj.cands.map(c => `<span class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)]">${c.code}</span>`).join('')}
-                  </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs px-2 py-0.5 rounded-full border ${isNext ? 'border-[var(--primary)] text-[var(--primary)] font-semibold' : 'border-[var(--border)] text-[var(--muted-foreground)]'}">${statusText}</span>
+                  <button onclick="toggleSlotInput('${formId}','${inputId}')" class="seg-btn text-xs px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">+ Input</button>
                 </div>
               </div>
 
-              <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-[var(--border)]">
-                <span class="text-[var(--muted-foreground)]">Update hasil ${slot.name}:</span>
-                <input id="${inputId}" type="text" inputmode="numeric" maxlength="${mkt.kind === '5D' ? 5 : 4}" placeholder="Ketik ${mkt.kind}..." class="w-28 px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-mono text-xs" onkeydown="if(event.key==='Enter')saveQuickSlotDraw('${mktId}','${state.dailyDate}','${slot.key}','${slot.wib}','${inputId}')" />
-                <button onclick="saveQuickSlotDraw('${mktId}','${state.dailyDate}','${slot.key}','${slot.wib}','${inputId}')" class="px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+                <button onclick="copyQuickText('${proj.bbfs6.join('')}', 'BBFS ${slot.name}')" class="copy-chip inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)]">
+                  <span class="text-[var(--muted-foreground)]">BBFS</span>
+                  <span class="font-mono font-bold tracking-wider">${proj.bbfs6.join('')}</span>
+                </button>
+                <div class="flex flex-wrap items-center gap-1">
+                  <span class="text-[var(--muted-foreground)] mr-0.5">2D:</span>
+                  ${proj.top2D.map(t => `<button onclick="copyQuickText('${t.t2}', '2D ${t.sh.name}')" class="copy-chip px-1.5 py-0.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-mono font-semibold">${t.t2}</button>`).join('')}
+                </div>
+                <div class="flex flex-wrap items-center gap-1">
+                  <span class="text-[var(--muted-foreground)] mr-0.5">${proj.fmt}:</span>
+                  ${proj.cands.map(c => `<button onclick="copyQuickText('${c.code}', '${proj.fmt} ${slot.name}')" class="copy-chip px-1.5 py-0.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-mono font-bold">${c.code}</button>`).join('')}
+                </div>
+              </div>
+
+              <!-- On-demand quick input (hidden until user taps + Input) -->
+              <div id="${formId}" class="hidden flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)] text-xs">
+                <input id="${inputId}" type="text" inputmode="numeric" maxlength="${mkt.kind === '5D' ? 5 : 4}" placeholder="Hasil ${mkt.kind} ${slot.name}..." class="w-36 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-mono text-xs" onkeydown="if(event.key==='Enter')saveQuickSlotDraw('${mktId}','${state.dailyDate}','${slot.key}','${slot.wib}','${inputId}')" />
+                <button onclick="saveQuickSlotDraw('${mktId}','${state.dailyDate}','${slot.key}','${slot.wib}','${inputId}')" class="seg-btn px-3 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">
                   Simpan
                 </button>
               </div>
@@ -3609,12 +3869,15 @@
         }).join('');
 
         return `
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-semibold">${mkt.name} <span class="text-xs font-mono font-normal text-[var(--muted-foreground)]">(${mkt.kind} · ${mkt.sessions.length} putaran/hari)</span></h3>
-              ${state.dailyScope === 'all' && mktId !== state.market ? `<button onclick="setMarket('${mktId}')" class="px-2 py-0.5 text-xs rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer">Buka Pasaran</button>` : ''}
+          <div class="surface overflow-hidden">
+            <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-semibold">${mkt.name}</h3>
+                <span class="text-xs text-[var(--muted-foreground)]">${mkt.sessions.length} putaran/hari</span>
+              </div>
+              ${state.dailyScope === 'all' && mktId !== state.market ? `<button onclick="setMarket('${mktId}')" class="seg-btn px-2.5 py-1 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">Pilih</button>` : ''}
             </div>
-            <div class="space-y-2">${cards}</div>
+            <div class="divide-y divide-[var(--border)]">${rowsHtml}</div>
           </div>
         `;
       }).join('');
@@ -3648,7 +3911,8 @@
       navigator.clipboard?.writeText(lines.join('\n')).then(() => {
         const btn = document.getElementById('btn-copy-daily');
         if (btn) {
-          btn.textContent = 'Tersalin!';
+          showToast('Jadwal harian tersalin!');
+          btn.textContent = 'Tersalin ✓';
           setTimeout(() => btn.textContent = 'Salin Jadwal', 1500);
         }
       });
@@ -3753,6 +4017,7 @@
     }
 
     // Init
+    initThemeSupport();
     loadLocalOverrides();
     state.dailyDate = getNowInOffset(7).date;
     setMarket('macau4d');
