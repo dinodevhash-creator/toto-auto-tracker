@@ -741,6 +741,28 @@
     </section>
     </main>
 
+  <!-- BBFS & Probability Interactive Info Sheet -->
+  <div id="bbfs-info-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="background-color: rgba(15, 23, 42, 0.55);" onclick="if(event.target===this)closeBbfsInfo()" role="dialog" aria-modal="true" aria-labelledby="bbfs-modal-title">
+    <div class="w-full sm:max-w-md max-h-[88vh] overflow-y-auto bg-[var(--card)] text-[var(--foreground)] border-t sm:border border-[var(--border)] rounded-t-2xl sm:rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xl">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 id="bbfs-modal-title" class="text-base font-bold tracking-tight">Apa itu BBFS &amp; Kenapa 13%?</h3>
+          <p id="bbfs-modal-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeBbfsInfo()" aria-label="Tutup" class="seg-btn w-7 h-7 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-sm font-semibold cursor-pointer shrink-0">×</button>
+      </div>
+      <div id="bbfs-modal-body" class="space-y-3 text-xs"></div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+        <button type="button" onclick="closeBbfsInfo(); setTab('sim');" class="seg-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">
+          Buka Simulasi EV
+        </button>
+        <button type="button" onclick="closeBbfsInfo()" class="seg-btn px-4 py-1.5 text-xs font-semibold rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+          Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Copy Toast -->
   <div id="copy-toast" role="status" aria-live="polite" class="toast-hidden fixed left-1/2 bottom-20 sm:bottom-6 z-50 px-3.5 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] text-xs font-medium shadow-lg transition-all duration-200 whitespace-nowrap">
     Tersalin
@@ -3094,7 +3116,7 @@
       document.getElementById('proj-summary-body').innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1">
-            <div class="text-xs text-[var(--muted-foreground)]">BBFS 6 Digit <span class="font-mono">(${s.lines6.toLocaleString('id-ID')} line · ${s.prob6.toFixed(2)}%)</span></div>
+            <div class="text-xs text-[var(--muted-foreground)]">BBFS 6 Digit <button type="button" onclick="openBbfsInfo()" aria-label="Apa itu BBFS?" title="Apa itu BBFS?" class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] text-xs font-bold leading-none cursor-pointer align-middle">?</button> <span class="font-mono">(${s.lines6.toLocaleString('id-ID')} line · ${s.prob6.toFixed(2)}%)</span></div>
             <div class="text-base font-mono font-bold tracking-widest">${s.bbfs6.join(' ')}</div>
             <div class="text-xs text-[var(--muted-foreground)]">BBFS 7 Digit: <span class="font-mono font-semibold text-[var(--foreground)]">${s.bbfs7.join('')}</span> (${s.prob7.toFixed(2)}%)</div>
           </div>
@@ -3678,7 +3700,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[var(--border)]">
           <div class="space-y-1">
             <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-              <span>BBFS 6 Digit</span>
+              <span class="inline-flex items-center gap-1.5"><span>BBFS 6 Digit</span><button type="button" onclick="openBbfsInfo()" aria-label="Apa itu BBFS dan peluangnya?" title="Apa itu BBFS?" class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] text-xs font-bold leading-none cursor-pointer">?</button></span>
               <span class="font-mono">${proj.probBbfs6.toFixed(1)}%</span>
             </div>
             <button onclick="copyQuickText('${proj.bbfs6.join('')}', 'BBFS 6')" class="copy-chip w-full text-left px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] font-mono text-lg font-bold tracking-[0.22em] text-[var(--foreground)]">
@@ -4014,6 +4036,126 @@
       if (msg) msg.textContent = 'Data lokal direset ke arsip resmi bawaan.';
       renderAll();
       syncOfficialJson(false);
+    }
+
+    let bbfsModalBet = 100;
+    function fmtRp(n) {
+      return 'Rp' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function setBbfsModalBet(val) {
+      bbfsModalBet = val;
+      renderBbfsModalContent();
+    }
+
+    function renderBbfsModalContent() {
+      const mkt = MARKETS[state.market];
+      const is5D = mkt.kind === '5D' && state.format === '5D';
+      const L = is5D ? 5 : 4;
+      const space = Math.pow(10, L);
+      const lines6Twin = Math.pow(6, L);
+      const lines6NoTwin = is5D ? 6 * 5 * 4 * 3 * 2 : 6 * 5 * 4 * 3;
+      const lines7Twin = Math.pow(7, L);
+      const pct6Twin = (lines6Twin / space) * 100;
+      const pct6NoTwin = (lines6NoTwin / space) * 100;
+      const pct7Twin = (lines7Twin / space) * 100;
+
+      // Get current hero BBFS example digits
+      const target = findNextFocusSlot(state.market, state.dailyDate || getNowInOffset(7).date);
+      const proj = computeSlotJamShioProjection(target.marketId, target.isoDate, target.slot);
+      const sampleDigits = proj.bbfs6.join(', ');
+
+      const titleEl = document.getElementById('bbfs-modal-title');
+      const subEl = document.getElementById('bbfs-modal-sub');
+      const bodyEl = document.getElementById('bbfs-modal-body');
+      if (titleEl) titleEl.textContent = `Apa itu BBFS & Kenapa ${pct6Twin.toFixed(1)}%?`;
+      if (subEl) subEl.textContent = `Panduan cepat untuk ${mkt.name} (${L}D)`;
+      if (!bodyEl) return;
+
+      bodyEl.innerHTML = `
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5 leading-relaxed">
+          <div class="font-semibold text-[var(--foreground)]">BBFS = Bolak-Balik Full Set</div>
+          <p class="text-[var(--muted-foreground)]">
+            Anda memilih <strong>6 digit</strong> (contoh sekarang: <span class="font-mono font-semibold text-[var(--foreground)]">${sampleDigits}</span>), lalu <strong>semua kombinasi ${L}D</strong> yang terbentuk dari 6 digit itu (urutan bebas, termasuk kembar) dihitung sekaligus.
+          </p>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="font-semibold text-[var(--foreground)]">Kenapa bisa ${pct6Twin.toFixed(1)}%?</div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] font-mono space-y-1">
+            <div>Total semua ${L}D : 10^${L} = <strong>${space.toLocaleString('id-ID')}</strong> kemungkinan</div>
+            <div>BBFS 6 Digit  : 6^${L}  = <strong>${lines6Twin.toLocaleString('id-ID')}</strong> kombinasi</div>
+            <div class="pt-1 border-t border-[var(--border)] text-[var(--primary)] font-bold">
+              Peluang = ${lines6Twin.toLocaleString('id-ID')} / ${space.toLocaleString('id-ID')} = ${pct6Twin.toFixed(2)}% (≈ ${pct6Twin.toFixed(1)}%)
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-1.5 pr-2 font-medium">Pilihan</th>
+                <th class="py-1.5 pr-2 font-medium text-right">Line</th>
+                <th class="py-1.5 pr-2 font-medium text-right">Peluang</th>
+                <th class="py-1.5 font-medium text-right">Modal @${fmtRp(bbfsModalBet)}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)] font-mono">
+              <tr>
+                <td class="py-1.5 pr-2 font-sans font-medium">BBFS 6 · ${L}D (kembar)</td>
+                <td class="py-1.5 pr-2 text-right">${lines6Twin.toLocaleString('id-ID')}</td>
+                <td class="py-1.5 pr-2 text-right font-bold text-[var(--primary)]">${pct6Twin.toFixed(1)}%</td>
+                <td class="py-1.5 text-right">${fmtRp(lines6Twin * bbfsModalBet)}</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-2 font-sans">BBFS 6 · ${L}D (tanpa kembar)</td>
+                <td class="py-1.5 pr-2 text-right">${lines6NoTwin.toLocaleString('id-ID')}</td>
+                <td class="py-1.5 pr-2 text-right">${pct6NoTwin.toFixed(2)}%</td>
+                <td class="py-1.5 text-right">${fmtRp(lines6NoTwin * bbfsModalBet)}</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-2 font-sans">BBFS 6 · 2D ekor (kembar)</td>
+                <td class="py-1.5 pr-2 text-right">36</td>
+                <td class="py-1.5 pr-2 text-right font-semibold">36,0%</td>
+                <td class="py-1.5 text-right">${fmtRp(36 * bbfsModalBet)}</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 pr-2 font-sans">BBFS 7 · ${L}D (kembar)</td>
+                <td class="py-1.5 pr-2 text-right">${lines7Twin.toLocaleString('id-ID')}</td>
+                <td class="py-1.5 pr-2 text-right">${pct7Twin.toFixed(1)}%</td>
+                <td class="py-1.5 text-right">${fmtRp(lines7Twin * bbfsModalBet)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span class="text-[var(--muted-foreground)]">Simulasi modal per line:</span>
+          <div class="flex items-center gap-1">
+            ${[100, 500, 1000].map(v => `<button type="button" onclick="setBbfsModalBet(${v})" class="seg-btn px-2 py-1 rounded-lg border font-mono cursor-pointer ${bbfsModalBet === v ? 'pill-active' : 'pill-inactive'}">${fmtRp(v)}</button>`).join('')}
+          </div>
+        </div>
+
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          <strong>Penting:</strong> Peluang ${pct6Twin.toFixed(1)}% hanya tercapai jika seluruh ${lines6Twin.toLocaleString('id-ID')} line dimainkan. Makin banyak line, makin tinggi peluang, namun modal ikut naik sebanding.
+        </p>
+      `;
+    }
+
+    function openBbfsInfo() {
+      renderBbfsModalContent();
+      const modal = document.getElementById('bbfs-info-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeBbfsInfo() {
+      const modal = document.getElementById('bbfs-info-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    if (typeof document !== 'undefined' && document.addEventListener) {
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBbfsInfo(); });
     }
 
     // Init
