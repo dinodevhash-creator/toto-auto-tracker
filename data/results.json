@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAtWib": "2026-12-14 07:46:13",
-  "updatedAtUtc": "2026-12-14T00:46:16.216Z",
+  "updatedAtWib": "2026-12-14 14:46:00",
+  "updatedAtUtc": "2026-12-14T07:46:03.321Z",
   "sources": {
     "macau4d": "https://livedrawmacaupools.page/",
     "ttm5d": "https://livedrawmacaupools.page/",
@@ -12,22 +12,22 @@
     "macau4d": {
       "status": "ok",
       "source": "https://livedrawmacaupools.page/",
-      "fetched": 205,
-      "added": 85,
+      "fetched": 206,
+      "added": 86,
       "updated": 0,
       "latest": {
-        "dtWib": "2026-12-14 00:01:00",
-        "s": "00",
-        "n": "3962",
-        "p": 121
+        "dtWib": "2026-12-14 13:00:00",
+        "s": "13",
+        "n": "1783",
+        "p": 122
       },
-      "checkedAtWib": "2026-12-14 07:46:13"
+      "checkedAtWib": "2026-12-14 14:46:00"
     },
     "ttm5d": {
       "status": "ok",
       "source": "https://livedrawmacaupools.page/",
       "fetched": 68,
-      "added": 1,
+      "added": 0,
       "updated": 0,
       "latest": {
         "dtWib": "2026-12-13 21:15:00",
@@ -35,13 +35,13 @@
         "n": "95912",
         "p": 3746
       },
-      "checkedAtWib": "2026-12-14 07:46:13"
+      "checkedAtWib": "2026-12-14 14:46:00"
     },
     "kk4d": {
       "status": "ok",
       "source": "https://www.kingkongpools.com/results",
       "fetched": 80,
-      "added": 2,
+      "added": 0,
       "updated": 0,
       "latest": {
         "p": 2209,
@@ -49,13 +49,13 @@
         "dtWib": "2026-12-13 23:32:00",
         "n": "0790"
       },
-      "checkedAtWib": "2026-12-14 07:46:13"
+      "checkedAtWib": "2026-12-14 14:46:00"
     },
     "hk4d": {
       "status": "ok",
       "source": "https://hongkonglotto.com/past_draw",
       "fetched": 5,
-      "added": 1,
+      "added": 0,
       "updated": 0,
       "latest": {
         "s": "23",
@@ -65,11 +65,17 @@
         "p3": "6006",
         "p": 876
       },
-      "checkedAtWib": "2026-12-14 07:46:13"
+      "checkedAtWib": "2026-12-14 14:46:00"
     }
   },
   "markets": {
     "macau4d": [
+      {
+        "dtWib": "2026-12-14 13:00:00",
+        "s": "13",
+        "n": "1783",
+        "p": 122
+      },
       {
         "dtWib": "2026-12-14 00:01:00",
         "s": "00",
@@ -783,12 +789,6 @@
         "s": "16",
         "n": "6477",
         "p": 3
-      },
-      {
-        "dtWib": "2026-11-24 13:00:00",
-        "s": "13",
-        "n": "1204",
-        "p": 2
       }
     ],
     "ttm5d": [
