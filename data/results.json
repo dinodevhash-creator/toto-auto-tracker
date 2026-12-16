@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAtWib": "2026-12-16 09:11:52",
-  "updatedAtUtc": "2026-12-16T02:11:55.533Z",
+  "updatedAtWib": "2026-12-16 15:29:28",
+  "updatedAtUtc": "2026-12-16T08:29:31.377Z",
   "sources": {
     "macau4d": "https://livedrawmacaupools.page/",
     "ttm5d": "https://livedrawmacaupools.page/",
@@ -12,36 +12,36 @@
     "macau4d": {
       "status": "ok",
       "source": "https://livedrawmacaupools.page/",
-      "fetched": 205,
-      "added": 85,
+      "fetched": 206,
+      "added": 86,
       "updated": 0,
       "latest": {
-        "dtWib": "2026-12-16 00:01:00",
-        "s": "00",
-        "n": "8510",
-        "p": 133
+        "dtWib": "2026-12-16 13:00:00",
+        "s": "13",
+        "n": "3236",
+        "p": 134
       },
-      "checkedAtWib": "2026-12-16 09:11:52"
+      "checkedAtWib": "2026-12-16 15:29:28"
     },
     "ttm5d": {
       "status": "ok",
       "source": "https://livedrawmacaupools.page/",
-      "fetched": 68,
+      "fetched": 69,
       "added": 1,
       "updated": 0,
       "latest": {
-        "dtWib": "2026-12-15 21:15:00",
-        "s": "21",
-        "n": "28388",
-        "p": 3750
+        "dtWib": "2026-12-16 15:15:00",
+        "s": "15",
+        "n": "09918",
+        "p": 3751
       },
-      "checkedAtWib": "2026-12-16 09:11:52"
+      "checkedAtWib": "2026-12-16 15:29:28"
     },
     "kk4d": {
       "status": "ok",
       "source": "https://www.kingkongpools.com/results",
       "fetched": 80,
-      "added": 1,
+      "added": 0,
       "updated": 0,
       "latest": {
         "p": 2213,
@@ -49,13 +49,13 @@
         "dtWib": "2026-12-15 23:32:00",
         "n": "5812"
       },
-      "checkedAtWib": "2026-12-16 09:11:52"
+      "checkedAtWib": "2026-12-16 15:29:28"
     },
     "hk4d": {
       "status": "ok",
       "source": "https://hongkonglotto.com/past_draw",
       "fetched": 5,
-      "added": 1,
+      "added": 0,
       "updated": 0,
       "latest": {
         "s": "23",
@@ -65,11 +65,17 @@
         "p3": "7820",
         "p": 878
       },
-      "checkedAtWib": "2026-12-16 09:11:52"
+      "checkedAtWib": "2026-12-16 15:29:28"
     }
   },
   "markets": {
     "macau4d": [
+      {
+        "dtWib": "2026-12-16 13:00:00",
+        "s": "13",
+        "n": "3236",
+        "p": 134
+      },
       {
         "dtWib": "2026-12-16 00:01:00",
         "s": "00",
@@ -783,15 +789,15 @@
         "s": "16",
         "n": "4407",
         "p": 15
-      },
-      {
-        "dtWib": "2026-11-26 13:00:00",
-        "s": "13",
-        "n": "8367",
-        "p": 14
       }
     ],
     "ttm5d": [
+      {
+        "dtWib": "2026-12-16 15:15:00",
+        "s": "15",
+        "n": "09918",
+        "p": 3751
+      },
       {
         "dtWib": "2026-12-15 21:15:00",
         "s": "21",
