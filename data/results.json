@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAtWib": "2026-12-21 21:54:43",
-  "updatedAtUtc": "2026-12-21T14:54:46.536Z",
+  "updatedAtWib": "2026-12-22 05:30:09",
+  "updatedAtUtc": "2026-12-21T22:30:12.397Z",
   "sources": {
     "macau4d": "https://livedrawmacaupools.page/",
     "ttm5d": "https://livedrawmacaupools.page/",
@@ -21,13 +21,13 @@
         "n": "0752",
         "p": 165
       },
-      "checkedAtWib": "2026-12-21 21:54:43"
+      "checkedAtWib": "2026-12-22 05:30:09"
     },
     "ttm5d": {
       "status": "ok",
       "source": "https://livedrawmacaupools.page/",
       "fetched": 69,
-      "added": 1,
+      "added": 0,
       "updated": 0,
       "latest": {
         "dtWib": "2026-12-21 15:15:00",
@@ -35,7 +35,7 @@
         "n": "88967",
         "p": 3761
       },
-      "checkedAtWib": "2026-12-21 21:54:43"
+      "checkedAtWib": "2026-12-22 05:30:09"
     },
     "kk4d": {
       "status": "ok",
@@ -44,28 +44,28 @@
       "added": 1,
       "updated": 0,
       "latest": {
-        "p": 2224,
-        "s": "15",
-        "dtWib": "2026-12-21 17:02:00",
-        "n": "2233"
+        "p": 2225,
+        "s": "21",
+        "dtWib": "2026-12-21 23:32:00",
+        "n": "8240"
       },
-      "checkedAtWib": "2026-12-21 21:54:43"
+      "checkedAtWib": "2026-12-22 05:30:09"
     },
     "hk4d": {
       "status": "ok",
       "source": "https://hongkonglotto.com/past_draw",
       "fetched": 5,
-      "added": 0,
+      "added": 1,
       "updated": 0,
       "latest": {
         "s": "23",
-        "dtWib": "2026-12-20 23:00:00",
-        "n": "8759",
-        "p2": "9423",
-        "p3": "2541",
-        "p": 883
+        "dtWib": "2026-12-21 23:00:00",
+        "n": "7872",
+        "p2": "3606",
+        "p3": "3066",
+        "p": 884
       },
-      "checkedAtWib": "2026-12-21 21:54:43"
+      "checkedAtWib": "2026-12-22 05:30:09"
     }
   },
   "markets": {
@@ -1317,6 +1317,12 @@
     ],
     "kk4d": [
       {
+        "p": 2225,
+        "s": "21",
+        "dtWib": "2026-12-21 23:32:00",
+        "n": "8240"
+      },
+      {
         "p": 2224,
         "s": "15",
         "dtWib": "2026-12-21 17:02:00",
@@ -1906,6 +1912,14 @@
       }
     ],
     "hk4d": [
+      {
+        "s": "23",
+        "dtWib": "2026-12-21 23:00:00",
+        "n": "7872",
+        "p2": "3606",
+        "p3": "3066",
+        "p": 884
+      },
       {
         "s": "23",
         "dtWib": "2026-12-20 23:00:00",
