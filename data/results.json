@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAtWib": "2026-12-22 05:30:09",
-  "updatedAtUtc": "2026-12-21T22:30:12.397Z",
+  "updatedAtWib": "2026-12-22 20:51:19",
+  "updatedAtUtc": "2026-12-22T13:51:22.535Z",
   "sources": {
     "macau4d": "https://livedrawmacaupools.page/",
     "ttm5d": "https://livedrawmacaupools.page/",
@@ -21,7 +21,7 @@
         "n": "0752",
         "p": 165
       },
-      "checkedAtWib": "2026-12-22 05:30:09"
+      "checkedAtWib": "2026-12-22 20:51:19"
     },
     "ttm5d": {
       "status": "ok",
@@ -35,7 +35,7 @@
         "n": "88967",
         "p": 3761
       },
-      "checkedAtWib": "2026-12-22 05:30:09"
+      "checkedAtWib": "2026-12-22 20:51:19"
     },
     "kk4d": {
       "status": "ok",
@@ -44,18 +44,18 @@
       "added": 1,
       "updated": 0,
       "latest": {
-        "p": 2225,
-        "s": "21",
-        "dtWib": "2026-12-21 23:32:00",
-        "n": "8240"
+        "p": 2226,
+        "s": "15",
+        "dtWib": "2026-12-22 17:02:00",
+        "n": "6167"
       },
-      "checkedAtWib": "2026-12-22 05:30:09"
+      "checkedAtWib": "2026-12-22 20:51:19"
     },
     "hk4d": {
       "status": "ok",
       "source": "https://hongkonglotto.com/past_draw",
       "fetched": 5,
-      "added": 1,
+      "added": 0,
       "updated": 0,
       "latest": {
         "s": "23",
@@ -65,7 +65,7 @@
         "p3": "3066",
         "p": 884
       },
-      "checkedAtWib": "2026-12-22 05:30:09"
+      "checkedAtWib": "2026-12-22 20:51:19"
     }
   },
   "markets": {
@@ -1316,6 +1316,12 @@
       }
     ],
     "kk4d": [
+      {
+        "p": 2226,
+        "s": "15",
+        "dtWib": "2026-12-22 17:02:00",
+        "n": "6167"
+      },
       {
         "p": 2225,
         "s": "21",
